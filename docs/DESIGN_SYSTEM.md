@@ -77,3 +77,7 @@ La interacción hover/foco y la navegación al inicio se mantienen sin cambios. 
 ## Catálogo oficial de experiencias
 
 La sección Experiencias conserva la tipografía Marcellus/DM Sans y la paleta existente. Cuatro tarjetas Signature y una tarjeta terapéutica, ilustraciones vectoriales propias, duración visible y detalle expandible. No se publican precios ni se enlaza el PDF con tarifas. Los datos se basan en las páginas 2–6 del catálogo oficial Wellness LP; las descripciones se adaptan a lenguaje de bienestar sin prometer eficacia clínica. La consulta enlaza a la web institucional hasta confirmar un canal de reserva.
+
+## Fotografía referencial
+
+Las cinco fichas emplean recortes WebP del catálogo oficial Wellness LP (páginas 2–6); `cuencos.webp` procede de la portada. Los recortes no incluyen textos ni precios. Las fotos se presentan como referenciales; no como fotografías verificadas del establecimiento. Galería complementaria: imágenes de Pexels con respaldo local en caso de error de red. La licencia permite uso comercial (https://www.pexels.com/license/). Fuentes: https://www.pexels.com/photo/6766584/ (KATRIN BOLOVTSOVA), https://www.pexels.com/photo/6724313/, https://www.pexels.com/photo/6560348/, https://www.pexels.com/photo/6013463/ (Anastasia Shuraeva). Los archivos externos no pudieron descargarse desde el entorno de trabajo; revisar la carga real del CDN y guardar copias locales en un siguiente ajuste. No se publican las páginas completas del catálogo.

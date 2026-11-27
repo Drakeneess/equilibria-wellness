@@ -325,3 +325,44 @@ img, svg { max-width: 100%; }
   .experience-grid--therapeutic .experience-art {min-height:192px;}
   .experience-note {flex-direction:column;align-items:flex-start;gap:10px;}
 }
+
+
+/* Fotografía editorial: recortes del catálogo, sin textos ni tarifas. */
+.experience-art--photo {min-height:300px;isolation:isolate;}
+.experience-art--photo .experience-photo {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%;transition:transform .65s cubic-bezier(.2,.8,.2,1);z-index:-2;}
+.experience-art--photo::after {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(30,18,10,.63),transparent 43%),linear-gradient(180deg,rgba(30,18,10,.35),transparent 28%);}
+.experience-art--photo .experience-number,.experience-art--photo .experience-duration {color:#fff2d8;text-shadow:0 1px 4px #24170c;}
+.experience-card:hover .experience-photo {transform:scale(1.035);}
+.experience-card--stone .experience-photo {object-position:center 37%;}
+.experience-card--sound .experience-photo {object-position:center 48%;}
+.experience-card--rest .experience-photo {object-position:center 30%;}
+.experience-card--body .experience-photo {object-position:center 33%;}
+.experience-grid--therapeutic .experience-art--photo {min-height:320px;}
+.intro-photo {margin:38px 0 0;max-width:780px;}
+.intro-photo img {display:block;width:100%;aspect-ratio:2.35/1;object-fit:cover;object-position:50% 50%;border:1px solid #cfb796;}
+.intro-photo figcaption,.sensory-gallery-note {color:var(--ink-soft);font-size:11px;line-height:1.7;margin-top:10px;letter-spacing:.035em;}
+.sensory-gallery {padding:0 0 130px;}
+.sensory-gallery-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
+.sensory-figure {margin:0;position:relative;min-width:0;overflow:hidden;background:#4a3020;border:1px solid #d1baa0;}
+.sensory-figure img {width:100%;aspect-ratio:4/5;display:block;object-fit:cover;transition:transform .6s;filter:brightness(.91) saturate(.89);}
+.sensory-figure:hover img {transform:scale(1.04);}
+.sensory-figure figcaption {position:absolute;inset:auto 0 0;padding:28px 19px 19px;background:linear-gradient(transparent,rgba(28,17,11,.92));color:#f7e6c9;display:grid;gap:5px;}
+.sensory-figure figcaption strong {font:400 26px/1.1 var(--serif);}
+.sensory-figure figcaption span {font-size:11px;line-height:1.5;}
+.interlude--photo {isolation:isolate;background:radial-gradient(ellipse at center,#493321,#21150e);}
+.interlude--photo::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,17,11,.84),rgba(28,17,11,.78)),url("/images/experiences/cuencos.webp") center 54%/cover no-repeat;}
+@media (min-width:1101px) {
+  .experience-grid:not(.experience-grid--therapeutic) .experience-card {display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);min-height:330px;}
+  .experience-grid:not(.experience-grid--therapeutic) .experience-body {padding:25px 23px;}
+  .experience-grid:not(.experience-grid--therapeutic) .experience-body h3 {font-size:clamp(27px,2.5vw,37px);}
+}
+@media (max-width:1020px) { .sensory-gallery {padding-bottom:100px;} .sensory-gallery-grid {grid-template-columns:repeat(2,minmax(0,1fr));} }
+@media (max-width:740px) {
+  .experience-art--photo,.experience-grid--therapeutic .experience-art--photo {min-height:0;aspect-ratio:5/4;}
+  .sensory-gallery {padding-bottom:85px;}
+  .sensory-gallery-grid {gap:12px;}
+  .sensory-figure figcaption {padding:24px 12px 12px;}
+  .sensory-figure figcaption strong {font-size:21px;}
+  .intro-photo img {aspect-ratio:1.65;}
+}
+@media (prefers-reduced-motion:reduce) {.experience-card:hover .experience-photo,.sensory-figure:hover img {transform:none;}}

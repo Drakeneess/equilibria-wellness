@@ -1,5 +1,6 @@
 import { WellnessHeader } from "@/components/WellnessHeader";
 import { ExperienceSection } from "@/components/ExperienceSection";
+import { SensoryGallery } from "@/components/SensoryGallery";
 import { brand, pillars, principles, faqs } from "@/data/site";
 
 function RayIcon({ type }: { type: string }) {
@@ -48,6 +49,7 @@ export default function HomePage() {
               <h2 id="intro-title" className="section-title">Hay momentos en los que el bienestar empieza por <em>escuchar.</em></h2>
               <p>En Equilibria Wellness reunimos el sonido, el cuidado corporal, la presencia y el entorno. Una propuesta que celebra los pequeños rituales y el tiempo dedicado a uno mismo.</p>
               <div className="intro-signature"><span aria-hidden="true">✳</span> Respirar · Sentir · Estar</div>
+              <figure className="intro-photo"><img src="/images/experiences/cuencos.webp" alt="Cuencos metálicos, una vela y una flor sobre madera" loading="lazy" decoding="async" /><figcaption>El sonido, los materiales y la luz. Imagen referencial del catálogo.</figcaption></figure>
             </div>
           </div>
         </section>
@@ -79,7 +81,9 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="interlude" aria-labelledby="interlude-title">
+        <SensoryGallery />
+
+        <section className="interlude interlude--photo" aria-labelledby="interlude-title">
           <div className="interlude-orbit interlude-orbit--one" aria-hidden="true" />
           <div className="interlude-orbit interlude-orbit--two" aria-hidden="true" />
           <div className="interlude-orbit interlude-orbit--three" aria-hidden="true" />
