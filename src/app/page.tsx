@@ -1,4 +1,5 @@
 import { WellnessHeader } from "@/components/WellnessHeader";
+import { ExperienceSection } from "@/components/ExperienceSection";
 import { brand, pillars, principles, faqs } from "@/data/site";
 
 function RayIcon({ type }: { type: string }) {
@@ -25,7 +26,7 @@ export default function HomePage() {
               <h1 id="hero-title">Un espacio para<br/><em>volver a tu</em><br/><span>centro.</span></h1>
               <p>Una invitación a bajar el ritmo, redescubrir el silencio y conectar con el presente a través del sonido y los sentidos.</p>
               <div className="hero-actions">
-                <a className="button button--gold" href="#filosofia">Descubrir Wellness <span aria-hidden="true">↗</span></a>
+                <a className="button button--gold" href="#experiencias">Descubrir experiencias <span aria-hidden="true">↗</span></a>
                 <a className="button button--quiet" href="#universo">Explorar nuestro universo <span aria-hidden="true">↓</span></a>
               </div>
               <div className="hero-micro"><span className="small-sun" aria-hidden="true">✺</span> SONIDO <span className="micro-dot"/> PRESENCIA <span className="micro-dot"/> EQUILIBRIO</div>
@@ -45,17 +46,19 @@ export default function HomePage() {
             <div className="intro-content">
               <div className="eyebrow">EL ARTE DE LA PAUSA</div>
               <h2 id="intro-title" className="section-title">Hay momentos en los que el bienestar empieza por <em>escuchar.</em></h2>
-              <p>En Equilibria Wellness imaginamos un lugar donde el sonido, la presencia y el entorno se encuentran. Una propuesta que celebra los pequeños rituales y el tiempo dedicado a uno mismo.</p>
+              <p>En Equilibria Wellness reunimos el sonido, el cuidado corporal, la presencia y el entorno. Una propuesta que celebra los pequeños rituales y el tiempo dedicado a uno mismo.</p>
               <div className="intro-signature"><span aria-hidden="true">✳</span> Respirar · Sentir · Estar</div>
             </div>
           </div>
         </section>
 
+        <ExperienceSection />
+
         <section className="pillars section-light" id="universo" aria-labelledby="pillars-title">
           <div className="shell">
             <div className="section-heading-row">
               <div>
-                <div className="eyebrow">02 / NUESTRO UNIVERSO</div>
+                <div className="eyebrow">03 / NUESTRO UNIVERSO</div>
                 <h2 id="pillars-title" className="section-title">Tres formas de <em>habitar el presente.</em></h2>
               </div>
               <p>No se trata de hacer más. Se trata de crear espacio para lo esencial.</p>
@@ -91,7 +94,7 @@ export default function HomePage() {
         <section className="values section-light" aria-labelledby="values-title">
           <div className="shell values-layout">
             <div className="values-intro">
-              <div className="eyebrow">03 / EL ENFOQUE</div>
+              <div className="eyebrow">04 / EL ENFOQUE</div>
               <h2 className="section-title" id="values-title">Pequeños rituales.<br/><em>Una intención.</em></h2>
               <p>Una filosofía de bienestar que pone en primer plano la experiencia personal, sin promesas extraordinarias ni fórmulas universales.</p>
               <span className="values-decoration" aria-hidden="true">✦</span>
@@ -110,7 +113,7 @@ export default function HomePage() {
 
         <section className="questions section-light" id="preguntas" aria-labelledby="questions-title">
           <div className="shell questions-layout">
-            <div className="questions-intro"><div className="eyebrow">PREGUNTAS FRECUENTES</div><h2 id="questions-title" className="section-title">Conocer antes de <em>explorar.</em></h2><p>Estamos construyendo el espacio de Wellness. Esta primera versión presenta nuestra identidad y enfoque.</p></div>
+            <div className="questions-intro"><div className="eyebrow">PREGUNTAS FRECUENTES</div><h2 id="questions-title" className="section-title">Conocer antes de <em>explorar.</em></h2><p>Conoce nuestras experiencias, su duración y el enfoque de Equilibria Wellness.</p></div>
             <div className="question-list">
               {faqs.map((faq,i) => (
                 <details key={faq.question} className="question-item">
@@ -124,9 +127,9 @@ export default function HomePage() {
 
         <section className="closing" aria-labelledby="closing-title">
           <div className="shell closing-content">
-            <div className="eyebrow eyebrow--gold">UN NUEVO ESPACIO EN EQUILIBRIA</div>
+            <div className="eyebrow eyebrow--gold">ENCUENTRA TU MOMENTO</div>
             <h2 id="closing-title">Una pausa puede<br/><em>ser el comienzo.</em></h2>
-            <p>Muy pronto compartiremos las experiencias y actividades de Equilibria Wellness.</p>
+            <p>Explora nuestras experiencias y consulta con el equipo de Equilibria para conocer la disponibilidad.</p>
             <a className="button button--gold" href={brand.institutionUrl} target="_blank" rel="noopener noreferrer">Conoce Equilibria <span aria-hidden="true">↗</span></a>
           </div>
         </section>
@@ -138,7 +141,7 @@ export default function HomePage() {
           <p>Un espacio para la calma, la escucha y el bienestar consciente.</p>
           <a className="footer-institution" href={brand.institutionUrl} target="_blank" rel="noopener noreferrer">Equilibria institucional ↗</a>
         </div>
-        <div className="shell footer-bottom"><span>© {new Date().getFullYear()} Equilibria Wellness · Concepto inicial</span><span>El catálogo y la agenda se anunciarán próximamente.</span></div>
+        <div className="shell footer-bottom"><span>© {new Date().getFullYear()} Equilibria Wellness</span><span>Sonido · Presencia · Equilibrio</span></div>
       </footer>
     </>
   );

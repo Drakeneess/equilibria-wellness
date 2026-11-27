@@ -42,7 +42,7 @@ Se adapta el SVG vectorial de Equilibria Beauty conservando las formas originale
 
 ## Límites de contenido
 
-- Sin precios ni venta hasta definir oferta y alojamiento apto para uso comercial.
+- Catálogo oficial sin tarifas públicas. La reserva directa queda pendiente de confirmar el canal y la agenda.
 - Sin atribuir eficacia clínica a sonidos o cuencos.
 - Sin inventar datos de atención, testimonios, horarios o dirección específicos.
 - Enlace institucional únicamente, hasta conocer el canal de contacto Wellness.
@@ -73,3 +73,7 @@ Pendiente comparar visualmente a tamaño de navbar.
 - Se mantienen las variantes anteriores: `equilibria-wellness-crema.svg` (pétalos crema, EQUILIBRIA bronce) y `equilibria-wellness-cobre-madera.svg` (pétalos madera, EQUILIBRIA bronce).
 
 La interacción hover/foco y la navegación al inicio se mantienen sin cambios. Validar visualmente a escala de navbar antes de dar por aprobada la identidad.
+
+## Catálogo oficial de experiencias
+
+La sección Experiencias conserva la tipografía Marcellus/DM Sans y la paleta existente. Cuatro tarjetas Signature y una tarjeta terapéutica, ilustraciones vectoriales propias, duración visible y detalle expandible. No se publican precios ni se enlaza el PDF con tarifas. Los datos se basan en las páginas 2–6 del catálogo oficial Wellness LP; las descripciones se adaptan a lenguaje de bienestar sin prometer eficacia clínica. La consulta enlaza a la web institucional hasta confirmar un canal de reserva.

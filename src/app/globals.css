@@ -266,3 +266,62 @@ img, svg { max-width: 100%; }
   .brand:hover .brand-logo, .brand:focus-visible .brand-logo, .brand:active .brand-logo { transform: none; }
   .brand:hover::after, .brand:focus-visible::after { transform: none; }
 }
+
+/* Catálogo oficial Wellness: ilustraciones lineales y materiales de la identidad existente. */
+.experiences {padding:0 0 145px;}
+.experience-heading {margin-bottom:64px;}
+.experience-category {display:flex;align-items:center;gap:18px;border-bottom:1px solid var(--line);padding:0 0 17px;margin-bottom:24px;}
+.experience-category h3 {font-family:var(--serif);font-size:clamp(24px,3vw,33px);font-weight:400;margin:0;}
+.experience-category-line {height:1px;width:28px;flex:none;background:#b89670;}
+.experience-category > span:last-child {margin-left:auto;white-space:nowrap;color:#8d6a4b;font-size:10px;font-weight:600;letter-spacing:.15em;}
+.experience-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start;}
+.experience-card {border:1px solid #d8c9b8;background:#fbf6ee;min-width:0;overflow:hidden;transition:box-shadow .3s,transform .3s;}
+.experience-card:hover {transform:translateY(-3px);box-shadow:0 14px 38px rgba(65,39,20,.08);}
+.experience-art {position:relative;display:grid;place-items:center;min-height:192px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#795136,#36231a 76%);color:#f0cc91;}
+.experience-card--stone .experience-art {background:radial-gradient(ellipse at 50% 60%,#895633,#3b2218 80%);}
+.experience-card--sound .experience-art {background:radial-gradient(ellipse at 50% 50%,#685440,#2a211a 80%);}
+.experience-card--rest .experience-art {background:radial-gradient(ellipse at 50% 50%,#e6cda7,#b68a5d);color:#5f3921;}
+.experience-card--body .experience-art {background:radial-gradient(ellipse at 50% 50%,#657a5b,#344636);color:#f1deb8;}
+.experience-art > svg {width:106px;height:106px;z-index:1;}
+.experience-orbit {position:absolute;border:1px solid currentColor;border-radius:50%;width:154px;height:154px;opacity:.23;box-shadow:0 0 0 24px rgba(225,190,128,.07),0 0 0 49px rgba(225,190,128,.04);}
+.experience-number {position:absolute;left:22px;top:22px;font-size:10px;letter-spacing:.2em;}
+.experience-duration {position:absolute;right:18px;bottom:16px;display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;}
+.experience-duration svg {width:17px;height:17px;}
+.experience-body {padding:29px 31px 25px;}
+.experience-body > .eyebrow {color:#855c37;letter-spacing:.14em;margin:0 0 10px;}
+.experience-body h3 {font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.1vw,41px);line-height:1.12;letter-spacing:-.035em;margin:0 0 15px;}
+.experience-description {font-size:14px;color:var(--ink-soft);line-height:1.85;margin:0 0 23px;}
+.experience-details {border-top:1px solid var(--line);}
+.experience-details summary {display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none;cursor:pointer;padding:18px 0 0;color:#76502e;font-size:13px;font-weight:600;}
+.experience-details summary::-webkit-details-marker {display:none;}
+.experience-details summary span {font-size:21px;font-weight:400;line-height:1;transition:transform .2s;}
+.experience-details[open] summary span {transform:rotate(45deg);}
+.experience-details ul {padding:0;margin:18px 0 0;list-style:none;display:grid;gap:11px;}
+.experience-details li {display:flex;gap:11px;color:var(--ink-soft);font-size:13px;line-height:1.65;}
+.experience-details li::before {content:"";width:5px;height:5px;flex:0 0 5px;margin-top:.65em;transform:rotate(45deg);background:#b18757;}
+.experience-category--therapeutic {margin-top:64px;}
+.experience-grid--therapeutic {grid-template-columns:minmax(0,1fr);}
+.experience-grid--therapeutic .experience-card {display:grid;grid-template-columns:minmax(220px,36%) minmax(0,1fr);}
+.experience-grid--therapeutic .experience-art {min-height:270px;}
+.experience-note {display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:30px;}
+.experience-note p {max-width:730px;margin:0;color:var(--ink-soft);font-size:12px;line-height:1.8;}
+.experience-contact {flex:none;display:inline-flex;align-items:center;gap:18px;color:#76502e;border-bottom:1px solid #ae875c;padding:8px 0;font-weight:600;font-size:13px;}
+@media (max-width:1020px) {
+  .experiences {padding-bottom:110px;}
+  .experience-body {padding:25px;}
+}
+@media (min-width:741px) and (max-width:1100px) {
+  .primary-navigation {gap:clamp(8px,1.4vw,17px);}
+  .primary-navigation .nav-institution {padding-inline:11px;}
+}
+@media (max-width:740px) {
+  .experiences {padding-bottom:90px;}
+  .experience-heading {margin-bottom:36px;}
+  .experience-grid,.experience-grid--therapeutic .experience-card {grid-template-columns:1fr;}
+  .experience-grid {gap:17px;}
+  .experience-category {gap:10px;}
+  .experience-category-line {width:15px;}
+  .experience-category--therapeutic {margin-top:45px;}
+  .experience-grid--therapeutic .experience-art {min-height:192px;}
+  .experience-note {flex-direction:column;align-items:flex-start;gap:10px;}
+}

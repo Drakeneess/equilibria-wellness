@@ -6,6 +6,7 @@ import { brand } from "@/data/site";
 const navigation = [
   { href: "#inicio", label: "Inicio" },
   { href: "#filosofia", label: "Filosofía" },
+  { href: "#experiencias", label: "Experiencias" },
   { href: "#universo", label: "Nuestro universo" },
   { href: "#preguntas", label: "Preguntas" },
 ];

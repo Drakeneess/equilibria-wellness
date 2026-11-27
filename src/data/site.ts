@@ -50,8 +50,12 @@ export const faqs = [
       "Los cuencos son parte del universo sonoro y visual de Wellness. Sus vibraciones y resonancias se presentan como una experiencia contemplativa; no sustituyen una evaluación o tratamiento médico.",
   },
   {
+    question: "¿Cuánto duran las experiencias?",
+    answer: "Las experiencias duran entre 60 y 90 minutos, según el ritual elegido. Consulta la duración y las técnicas en cada ficha.",
+  },
+  {
     question: "¿Puedo reservar una sesión?",
     answer:
-      "La agenda y el catálogo definitivo de experiencias se anunciarán cuando estén confirmados. Por ahora, esta página presenta el enfoque de la marca.",
+      "Puedes explorar las cinco experiencias en nuestro catálogo y consultar con Equilibria a través de su web institucional. El equipo deberá confirmar la disponibilidad.",
   },
 ] as const;
