@@ -415,3 +415,25 @@ img, svg { max-width: 100%; }
   .footer-bottom {flex-direction:row;flex-wrap:wrap;align-items:center;}
 }
 @media (max-width:350px) {.footer-layout {grid-template-columns:1fr;}}
+
+
+/* Información del consultorio compartida con Beauty. */
+.footer-layout {grid-template-columns:minmax(0,1.28fr) minmax(0,.9fr) minmax(0,1.08fr) minmax(0,.92fr);}
+.wellness-socials {margin-top:23px;}
+.wellness-socials h2 {font:700 10px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:#d8b07a;margin:0 0 11px;}
+.wellness-social-links {display:flex;flex-wrap:wrap;gap:7px;}
+.wellness-social-links a {display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 10px;border:1px solid rgba(216,176,122,.44);border-radius:4px;color:#f1ddbf;font-size:11px;background:rgba(216,176,122,.06);transition:background .2s,color .2s;}
+.wellness-social-links a span {color:#d8b07a;}
+.wellness-social-links a:hover,.wellness-social-links a:focus-visible {background:rgba(216,176,122,.18);color:#fff2db;}
+.wellness-address {display:grid;gap:7px;color:#c6b39c;font-style:normal;font-size:13px;line-height:1.8;}
+.wellness-address strong {font-weight:600;color:#f0dfc6;}
+.footer-col > .wellness-map-action {width:fit-content;gap:16px;margin-top:17px;padding:10px 14px;border:1px solid #a47a4b;border-radius:3px;background:rgba(216,176,122,.08);font-weight:600;}
+.wellness-hours p {font-size:13px;line-height:1.8;margin:0 0 12px;color:#c6b39c;}
+.wellness-contact-strip {display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(20px,3vw,30px);border:1px solid rgba(216,176,122,.3);border-radius:4px;background:linear-gradient(115deg,rgba(174,119,66,.18),rgba(117,78,44,.09));margin-bottom:26px;}
+.wellness-contact-strip p {font:400 clamp(17px,1.8vw,23px)/1.45 var(--serif);color:#f2e1c8;max-width:550px;margin:8px 0;}
+.wellness-phone {font-size:12px;color:#d8b07a;}
+.wellness-contact-actions {display:flex;gap:10px;flex-wrap:wrap;flex-shrink:0;}
+.footer a:focus-visible {outline-color:#edc995;}
+@media(max-width:1020px){.footer-layout {grid-template-columns:repeat(2,minmax(0,1fr));}.wellness-contact-strip {align-items:flex-start;flex-direction:column;}.wellness-contact-actions {flex-shrink:1;}}
+@media(max-width:740px){.footer-layout {gap:28px 22px;}.wellness-hours {grid-column:1/-1;}.wellness-contact-strip {gap:16px;}.wellness-contact-actions {width:100%;}.footer-bottom {gap:12px;}}
+@media(max-width:480px){.footer-layout {grid-template-columns:1fr;}.wellness-contact-actions {flex-direction:column;}.wellness-contact-actions .button {width:100%;}}

@@ -1,5 +1,5 @@
 import { experiences, type Experience } from "@/data/experiences";
-import { brand } from "@/data/site";
+import { wellnessWhatsappUrl } from "@/data/contact";
 
 function ExperienceCard({ item, number }: { item: Experience; number: number }) {
   return (
@@ -42,7 +42,7 @@ export function ExperienceSection() {
         </div>
         <div className="experience-note">
           <p>Las prácticas sonoras y de bienestar no sustituyen la atención médica o psicológica. Las técnicas corporales se aplican según la valoración profesional y sus contraindicaciones.</p>
-          <a className="experience-contact" href={brand.institutionUrl} target="_blank" rel="noopener noreferrer">Consultar con Equilibria <span aria-hidden="true">↗</span></a>
+          <a className="experience-contact" href={wellnessWhatsappUrl} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>

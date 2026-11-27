@@ -1,3 +1,5 @@
+import { wellnessContact } from "./contact";
+
 export const brand = {
   name: "Equilibria Wellness",
   institutionName: "Equilibria",
@@ -54,8 +56,16 @@ export const faqs = [
     answer: "Las experiencias duran entre 60 y 90 minutos, según el ritual elegido. Consulta la duración y las técnicas en cada ficha.",
   },
   {
+    question: "¿Dónde estamos?",
+    answer: `${wellnessContact.location}. ${wellnessContact.address}`,
+  },
+  {
+    question: "¿Cuáles son los horarios de atención?",
+    answer: `${wellnessContact.weekdays}. ${wellnessContact.saturday}.`,
+  },
+  {
     question: "¿Puedo reservar una sesión?",
     answer:
-      "Puedes explorar las cinco experiencias en nuestro catálogo y consultar con Equilibria a través de su web institucional. El equipo deberá confirmar la disponibilidad.",
+      "Puedes consultar por WhatsApp o llamar al equipo de Equilibria. La disponibilidad de cada experiencia se confirma directamente con el consultorio.",
   },
 ] as const;

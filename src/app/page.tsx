@@ -2,7 +2,7 @@ import { WellnessHeader } from "@/components/WellnessHeader";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { SensoryGallery } from "@/components/SensoryGallery";
 import { brand, pillars, principles, faqs } from "@/data/site";
-import { experiences } from "@/data/experiences";
+import { wellnessContact, institutionalSocials, wellnessWhatsappUrl } from "@/data/contact";
 
 function RayIcon({ type }: { type: string }) {
   if (type === "sonido") {
@@ -137,37 +137,57 @@ export default function HomePage() {
             <div className="eyebrow eyebrow--gold">ENCUENTRA TU MOMENTO</div>
             <h2 id="closing-title">Una pausa puede<br/><em>ser el comienzo.</em></h2>
             <p>Explora nuestras experiencias y consulta con el equipo de Equilibria para conocer la disponibilidad.</p>
-            <a className="button button--gold" href={brand.institutionUrl} target="_blank" rel="noopener noreferrer">Conoce Equilibria <span aria-hidden="true">↗</span></a>
+            <a className="button button--gold" href={wellnessWhatsappUrl} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
           </div>
         </section>
       </main>
 
-      <footer className="footer" id="contacto">
+      <footer className="footer" id="contacto" aria-label="Información de Equilibria Wellness">
         <div className="shell footer-layout">
           <div className="footer-brand-col">
             <a className="brand brand--footer" href="#inicio" aria-label="Equilibria Wellness, volver al inicio"><img className="brand-logo" src="/brand/equilibria-wellness.svg" width={260} height={77} alt="" aria-hidden="true"/></a>
             <p>Un espacio para la calma, la escucha y el bienestar consciente.</p>
             <span className="footer-signature">SONIDO · PRESENCIA · EQUILIBRIO</span>
+            <nav className="wellness-socials" aria-label="Redes sociales de Equilibria">
+              <h2>Síguenos en Equilibria</h2>
+              <div className="wellness-social-links">
+                {institutionalSocials.map(social => <a key={social.id} href={social.href} target="_blank" rel="noopener noreferrer">{social.label}<span aria-hidden="true">↗</span></a>)}
+              </div>
+            </nav>
           </div>
           <nav className="footer-col" aria-labelledby="footer-explore">
             <h2 id="footer-explore">Explorar</h2>
-            <a href="#inicio">Inicio <span aria-hidden="true">→</span></a>
-            <a href="#filosofia">Nuestra esencia <span aria-hidden="true">→</span></a>
             <a href="#experiencias">Experiencias <span aria-hidden="true">→</span></a>
+            <a href="#filosofia">Nuestra esencia <span aria-hidden="true">→</span></a>
             <a href="#universo">Nuestro universo <span aria-hidden="true">→</span></a>
             <a href="#preguntas">Preguntas frecuentes <span aria-hidden="true">→</span></a>
+            <a href={brand.institutionUrl} target="_blank" rel="noopener noreferrer">Equilibria institucional <span aria-hidden="true">↗</span></a>
           </nav>
-          <nav className="footer-col" aria-labelledby="footer-experiences">
-            <h2 id="footer-experiences">Experiencias</h2>
-            {experiences.map(item => <a key={item.id} href={`#${item.id}`}>{item.name}<span aria-hidden="true">→</span></a>)}
-          </nav>
-          <section className="footer-col footer-contact-col" aria-labelledby="footer-contact">
-            <h2 id="footer-contact">Contacto</h2>
-            <p>Consulta con el equipo de Equilibria para conocer la disponibilidad y coordinar tu experiencia.</p>
-            <a className="footer-cta" href={brand.institutionUrl} target="_blank" rel="noopener noreferrer">Consultar con Equilibria <span aria-hidden="true">↗</span></a>
+          <section className="footer-col wellness-location" aria-labelledby="footer-location-title">
+            <h2 id="footer-location-title">Dónde estamos</h2>
+            <address className="wellness-address">
+              <strong>Las Torres Mall · La Paz</strong>
+              <span>{wellnessContact.location}</span>
+              <span>{wellnessContact.address}</span>
+            </address>
+            <a className="wellness-map-action" href={wellnessContact.mapUrl} target="_blank" rel="noopener noreferrer">Ver ubicación <span aria-hidden="true">↗</span></a>
+          </section>
+          <section className="footer-col wellness-hours" aria-labelledby="footer-hours-title">
+            <h2 id="footer-hours-title">Horarios</h2>
+            <p>{wellnessContact.weekdays}</p>
+            <p>{wellnessContact.saturday}</p>
           </section>
         </div>
-        <div className="shell footer-bottom"><span>© {new Date().getFullYear()} Equilibria Wellness</span><a href="#inicio" className="footer-back-top">Volver al inicio <span aria-hidden="true">↑</span></a></div>
+        <div className="shell">
+          <div className="wellness-contact-strip">
+            <div><span className="footer-signature">ATENCIÓN PERSONALIZADA</span><p>Encuentra tu momento de bienestar. Estamos para ayudarte a coordinar tu experiencia.</p><span className="wellness-phone">{wellnessContact.phoneDisplay}</span></div>
+            <div className="wellness-contact-actions">
+              <a className="button button--gold" href={wellnessWhatsappUrl} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <span aria-hidden="true">↗</span></a>
+              <a className="button button--quiet" href={wellnessContact.telUrl}>Llamar <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <div className="shell footer-bottom"><span>© {new Date().getFullYear()} Equilibria Wellness · Parte de Equilibria.</span><span>La disponibilidad se confirma por WhatsApp.</span><a href="#inicio" className="footer-back-top">Volver al inicio <span aria-hidden="true">↑</span></a></div>
       </footer>
     </>
   );

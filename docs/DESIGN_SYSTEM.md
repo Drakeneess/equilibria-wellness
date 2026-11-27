@@ -45,7 +45,7 @@ Se adapta el SVG vectorial de Equilibria Beauty conservando las formas originale
 - Catálogo oficial sin tarifas públicas. La reserva directa queda pendiente de confirmar el canal y la agenda.
 - Sin atribuir eficacia clínica a sonidos o cuencos.
 - Sin inventar datos de atención, testimonios, horarios o dirección específicos.
-- Enlace institucional únicamente, hasta conocer el canal de contacto Wellness.
+- Canales de atención compartidos del consultorio Equilibria.
 
 ## Isotipo de madera tostada con borde cobrizo — versión C (archivada)
 
@@ -84,4 +84,8 @@ Las cinco fichas emplean recortes WebP del catálogo oficial Wellness LP (págin
 
 ## Ajuste de composición y footer
 
-Nuestra esencia utiliza una composición de dos columnas con la fotografía del catálogo a la izquierda y el texto editorial a la derecha; se reducen los márgenes verticales. En móviles se apilan. El footer incorpora cuatro columnas (marca, navegación, experiencias y consulta institucional), con enlaces a cada ficha y retorno al inicio. No se inventan teléfonos, horarios, dirección ni perfiles sociales específicos de Wellness. Se mantiene el catálogo sin precios.
+Nuestra esencia utiliza una composición de dos columnas con la fotografía del catálogo a la izquierda y el texto editorial a la derecha; se reducen los márgenes verticales. En móviles se apilan. El footer incorpora cuatro columnas (marca, navegación, experiencias y consulta institucional), con enlaces a cada ficha y retorno al inicio. Los datos de contacto, ubicación, horarios y redes se comparten con Beauty por confirmación del equipo. Se mantiene el catálogo sin precios.
+
+## Footer y contacto compartido
+
+Wellness comparte consultorio, horarios, WhatsApp, teléfono y redes con Beauty, confirmado por el responsable del proyecto. `src/data/contact.ts` centraliza los datos copiados de Beauty; no introduce dependencia entre repositorios. El footer mantiene cuatro columnas (marca y redes, explorar, ubicación, horarios), más una franja de consulta y llamada. El enlace a Maps conserva el marcador fijo de Beauty. WhatsApp abre un mensaje de consulta identificado como Wellness; no confirma citas automáticamente. Los perfiles se identifican como canales de Equilibria, no como exclusivos de Wellness. Catálogo sin precios.
