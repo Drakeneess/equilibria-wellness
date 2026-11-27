@@ -81,3 +81,7 @@ La sección Experiencias conserva la tipografía Marcellus/DM Sans y la paleta e
 ## Fotografía referencial
 
 Las cinco fichas emplean recortes WebP del catálogo oficial Wellness LP (páginas 2–6); `cuencos.webp` procede de la portada. Los recortes no incluyen textos ni precios. Las fotos se presentan como referenciales; no como fotografías verificadas del establecimiento. Galería complementaria: imágenes de Pexels con respaldo local en caso de error de red. La licencia permite uso comercial (https://www.pexels.com/license/). Fuentes: https://www.pexels.com/photo/6766584/ (KATRIN BOLOVTSOVA), https://www.pexels.com/photo/6724313/, https://www.pexels.com/photo/6560348/, https://www.pexels.com/photo/6013463/ (Anastasia Shuraeva). Los archivos externos no pudieron descargarse desde el entorno de trabajo; revisar la carga real del CDN y guardar copias locales en un siguiente ajuste. No se publican las páginas completas del catálogo.
+
+## Ajuste de composición y footer
+
+Nuestra esencia utiliza una composición de dos columnas con la fotografía del catálogo a la izquierda y el texto editorial a la derecha; se reducen los márgenes verticales. En móviles se apilan. El footer incorpora cuatro columnas (marca, navegación, experiencias y consulta institucional), con enlaces a cada ficha y retorno al inicio. No se inventan teléfonos, horarios, dirección ni perfiles sociales específicos de Wellness. Se mantiene el catálogo sin precios.

@@ -2,6 +2,7 @@ import { WellnessHeader } from "@/components/WellnessHeader";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { SensoryGallery } from "@/components/SensoryGallery";
 import { brand, pillars, principles, faqs } from "@/data/site";
+import { experiences } from "@/data/experiences";
 
 function RayIcon({ type }: { type: string }) {
   if (type === "sonido") {
@@ -43,13 +44,15 @@ export default function HomePage() {
 
         <section className="intro section-light" id="filosofia" aria-labelledby="intro-title">
           <div className="shell intro-grid">
-            <div className="section-index"><span className="index-line" /> 01 / NUESTRA ESENCIA</div>
+            <div className="intro-aside">
+              <div className="section-index"><span className="index-line" /> 01 / NUESTRA ESENCIA</div>
+              <figure className="intro-photo"><img src="/images/experiences/cuencos.webp" alt="Cuencos metálicos, una vela y una flor sobre madera" loading="lazy" decoding="async" /><figcaption>El sonido, los materiales y la luz. Imagen referencial del catálogo.</figcaption></figure>
+            </div>
             <div className="intro-content">
               <div className="eyebrow">EL ARTE DE LA PAUSA</div>
               <h2 id="intro-title" className="section-title">Hay momentos en los que el bienestar empieza por <em>escuchar.</em></h2>
               <p>En Equilibria Wellness reunimos el sonido, el cuidado corporal, la presencia y el entorno. Una propuesta que celebra los pequeños rituales y el tiempo dedicado a uno mismo.</p>
               <div className="intro-signature"><span aria-hidden="true">✳</span> Respirar · Sentir · Estar</div>
-              <figure className="intro-photo"><img src="/images/experiences/cuencos.webp" alt="Cuencos metálicos, una vela y una flor sobre madera" loading="lazy" decoding="async" /><figcaption>El sonido, los materiales y la luz. Imagen referencial del catálogo.</figcaption></figure>
             </div>
           </div>
         </section>
@@ -139,13 +142,32 @@ export default function HomePage() {
         </section>
       </main>
 
-      <footer className="footer">
+      <footer className="footer" id="contacto">
         <div className="shell footer-layout">
-          <a className="brand brand--footer" href="#inicio" aria-label="Equilibria Wellness, volver al inicio"><img className="brand-logo" src="/brand/equilibria-wellness.svg" width={260} height={77} alt="" aria-hidden="true"/></a>
-          <p>Un espacio para la calma, la escucha y el bienestar consciente.</p>
-          <a className="footer-institution" href={brand.institutionUrl} target="_blank" rel="noopener noreferrer">Equilibria institucional ↗</a>
+          <div className="footer-brand-col">
+            <a className="brand brand--footer" href="#inicio" aria-label="Equilibria Wellness, volver al inicio"><img className="brand-logo" src="/brand/equilibria-wellness.svg" width={260} height={77} alt="" aria-hidden="true"/></a>
+            <p>Un espacio para la calma, la escucha y el bienestar consciente.</p>
+            <span className="footer-signature">SONIDO · PRESENCIA · EQUILIBRIO</span>
+          </div>
+          <nav className="footer-col" aria-labelledby="footer-explore">
+            <h2 id="footer-explore">Explorar</h2>
+            <a href="#inicio">Inicio <span aria-hidden="true">→</span></a>
+            <a href="#filosofia">Nuestra esencia <span aria-hidden="true">→</span></a>
+            <a href="#experiencias">Experiencias <span aria-hidden="true">→</span></a>
+            <a href="#universo">Nuestro universo <span aria-hidden="true">→</span></a>
+            <a href="#preguntas">Preguntas frecuentes <span aria-hidden="true">→</span></a>
+          </nav>
+          <nav className="footer-col" aria-labelledby="footer-experiences">
+            <h2 id="footer-experiences">Experiencias</h2>
+            {experiences.map(item => <a key={item.id} href={`#${item.id}`}>{item.name}<span aria-hidden="true">→</span></a>)}
+          </nav>
+          <section className="footer-col footer-contact-col" aria-labelledby="footer-contact">
+            <h2 id="footer-contact">Contacto</h2>
+            <p>Consulta con el equipo de Equilibria para conocer la disponibilidad y coordinar tu experiencia.</p>
+            <a className="footer-cta" href={brand.institutionUrl} target="_blank" rel="noopener noreferrer">Consultar con Equilibria <span aria-hidden="true">↗</span></a>
+          </section>
         </div>
-        <div className="shell footer-bottom"><span>© {new Date().getFullYear()} Equilibria Wellness</span><span>Sonido · Presencia · Equilibrio</span></div>
+        <div className="shell footer-bottom"><span>© {new Date().getFullYear()} Equilibria Wellness</span><a href="#inicio" className="footer-back-top">Volver al inicio <span aria-hidden="true">↑</span></a></div>
       </footer>
     </>
   );
