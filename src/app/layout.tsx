@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./institution.css";
 import "./christmas.css";
 import { WellnessChristmas } from "@/components/WellnessChristmas";
 
@@ -8,6 +9,7 @@ export const metadata: Metadata = {
   description:
     "Equilibria Wellness: una propuesta de bienestar holístico, sonido, presencia y experiencias sensoriales.",
   robots: { index: false, follow: false },
+  icons: { icon: [{ url: "/brand/favicon.svg", type: "image/svg+xml", sizes: "any" }] },
   openGraph: {
     title: "Equilibria Wellness",
     description: "Una invitación a escuchar, respirar y reconectar.",

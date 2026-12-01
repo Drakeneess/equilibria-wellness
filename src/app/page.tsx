@@ -1,4 +1,5 @@
 import { WellnessHeader } from "@/components/WellnessHeader";
+import { InstitutionSection } from "@/components/InstitutionSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { SensoryGallery } from "@/components/SensoryGallery";
 import { brand, pillars, principles, faqs } from "@/data/site";
@@ -117,6 +118,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <InstitutionSection />
 
         <section className="questions section-light" id="preguntas" aria-labelledby="questions-title">
           <div className="shell questions-layout">

@@ -98,3 +98,10 @@ body.wellness-christmas {
  .wellness-season-art,.wellness-season-art * {animation:none!important;transition:none!important;translate:none!important;rotate:none!important;scale:none!important;}
  .wellness-season-ripples i:not(:first-child){display:none;}
 }
+
+/* Distinct winter detail for the permanent parent-clinic bridge. */
+.wellness-christmas .institution-section {padding-top:clamp(25px,4vw,55px);background:#f2e7d4;}
+.wellness-christmas .institution-copy {background:linear-gradient(145deg,#fffaf0,#e9dbc2);}
+.wellness-christmas .institution-visual {background:radial-gradient(ellipse at 68% 22%,#7d8f6b,#344f3c 60%,#263b2e);}
+.wellness-christmas .institution-visual::after {content:"";position:absolute;top:18px;right:18px;width:88px;height:108px;z-index:-1;pointer-events:none;background:url("/seasonal/christmas/institution.svg") center/contain no-repeat;}
+@media(max-width:740px){.wellness-christmas .institution-visual::after{width:60px;height:75px;top:12px;right:12px;opacity:.8;}}
