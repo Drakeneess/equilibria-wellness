@@ -58,6 +58,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <div className="wellness-season-divider wellness-season-divider--woodland" aria-hidden="true" />
+
         <ExperienceSection />
 
         <section className="pillars section-light" id="universo" aria-labelledby="pillars-title">
@@ -86,6 +88,8 @@ export default function HomePage() {
         </section>
 
         <SensoryGallery />
+
+        <div className="wellness-season-divider wellness-season-divider--lanterns" aria-hidden="true" />
 
         <section className="interlude interlude--photo" aria-labelledby="interlude-title">
           <div className="interlude-orbit interlude-orbit--one" aria-hidden="true" />

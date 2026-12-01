@@ -17,6 +17,8 @@ const scenes = [
   ["body", ".experience-card--body .experience-art"],
   ["pillars", ".pillars .section-heading-row"],
   ["gallery", ".sensory-gallery .section-heading-row"],
+  ["woodland-divider", ".wellness-season-divider--woodland"],
+  ["lantern-divider", ".wellness-season-divider--lanterns"],
   ["interlude", ".interlude"],
   ["values", ".values-intro"],
   ["questions", ".questions-intro"],
@@ -39,6 +41,7 @@ function Ornament({ scene }: { scene: Scene }) {
   </div>;
   return <div className={"wellness-season-art wellness-season-art--" + scene} aria-hidden="true">
     {scene === "hero" && particles.map((p,i) => <span className="wellness-ember" key={i} style={{left:p.x+"%",top:p.y+"%",width:p.size,height:p.size,animationDelay:p.delay+"s",animationDuration:p.duration+"s"}} />)}
+    {scene === "lantern-divider" && <div className="wellness-divider-lights">{[18, 35, 50, 65, 82].map((x,i) => <i key={x} style={{left:x+"%",top:[49,62,50,62,49][i]+"%",animationDelay:-(i*.87)+"s"}} />)}</div>}
     {scene === "interlude" && <div className="wellness-season-ripples"><i/><i/><i/></div>}
     {scene === "closing" && <div className="wellness-season-candle-glow"/>}
   </div>;

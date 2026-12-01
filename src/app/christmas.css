@@ -105,3 +105,40 @@ body.wellness-christmas {
 .wellness-christmas .institution-visual {background:radial-gradient(ellipse at 68% 22%,#7d8f6b,#344f3c 60%,#263b2e);}
 .wellness-christmas .institution-visual::after {content:"";position:absolute;top:18px;right:18px;width:88px;height:108px;z-index:-1;pointer-events:none;background:url("/seasonal/christmas/institution.svg") center/contain no-repeat;}
 @media(max-width:740px){.wellness-christmas .institution-visual::after{width:60px;height:75px;top:12px;right:12px;opacity:.8;}}
+
+/* Two full-width seasonal transitions, removed from layout outside December. */
+.wellness-season-divider {display:none;}
+.wellness-christmas .wellness-season-divider {
+  display:grid;position:relative;isolation:isolate;place-items:center;
+  overflow:hidden;padding:clamp(12px,2vw,28px) 20px;
+}
+.wellness-christmas .wellness-season-divider--woodland {
+  background:linear-gradient(180deg,#f2e7d4,#e7eadb 68%,#e4e9dc);
+  border-block:1px solid #a78a6133;
+}
+.wellness-christmas .wellness-season-divider--lanterns {
+  background:radial-gradient(ellipse at 50% 28%,#4b5c40,#263c2c 67%,#231a13);
+  border-block:1px solid #c59d6366;
+}
+.wellness-season-divider > .wellness-season-art {
+  position:relative;inset:auto;width:min(100%,1200px);
+  aspect-ratio:1200/240;transform-origin:50% 50%;
+  rotate:0deg;translate:var(--season-x,0px) var(--season-y,0px);
+}
+.wellness-season-art--woodland-divider {background-image:url("/seasonal/christmas/divider-woodland.svg");}
+.wellness-season-art--lantern-divider {background-image:url("/seasonal/christmas/divider-lanterns.svg");}
+.wellness-divider-lights {position:absolute;inset:0;}
+.wellness-divider-lights i {
+  position:absolute;translate:-50% -50%;width:clamp(22px,5vw,65px);aspect-ratio:1;
+  border-radius:50%;background:radial-gradient(circle,#ffce7c55,transparent 70%);
+  animation:wellness-candle 4.5s ease-in-out infinite alternate;
+}
+.wellness-season-divider--lanterns[data-season-hover="true"] .wellness-divider-lights i {background:radial-gradient(circle,#ffe3a88a,transparent 70%);}
+.wellness-season-divider[data-season-visible="false"] .wellness-divider-lights i {animation-play-state:paused;}
+@media(max-width:740px){
+ .wellness-christmas .wellness-season-divider {padding:16px 8px;}
+ .wellness-season-divider > .wellness-season-art {width:min(100%,660px);aspect-ratio:5/1;}
+}
+@media(prefers-reduced-motion:reduce){
+ .wellness-divider-lights i {animation:none;opacity:.65;}
+}
