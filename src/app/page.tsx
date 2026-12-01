@@ -1,4 +1,5 @@
 import { WellnessHeader } from "@/components/WellnessHeader";
+import { InstitutionSection } from "@/components/InstitutionSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
 import { SensoryGallery } from "@/components/SensoryGallery";
 import { brand, pillars, principles, faqs } from "@/data/site";
@@ -57,6 +58,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <div className="wellness-season-divider wellness-season-divider--woodland" aria-hidden="true" />
+
         <ExperienceSection />
 
         <section className="pillars section-light" id="universo" aria-labelledby="pillars-title">
@@ -85,6 +88,8 @@ export default function HomePage() {
         </section>
 
         <SensoryGallery />
+
+        <div className="wellness-season-divider wellness-season-divider--lanterns" aria-hidden="true" />
 
         <section className="interlude interlude--photo" aria-labelledby="interlude-title">
           <div className="interlude-orbit interlude-orbit--one" aria-hidden="true" />
@@ -117,6 +122,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <InstitutionSection />
 
         <section className="questions section-light" id="preguntas" aria-labelledby="questions-title">
           <div className="shell questions-layout">
