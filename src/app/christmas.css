@@ -53,12 +53,6 @@ body.wellness-christmas {
 .wellness-season-art--hero {inset:-22px -12px auto -12px;aspect-ratio:640/470;background-image:url("/seasonal/christmas/hero.svg");transform-origin:center;}
 .wellness-ember {position:absolute;border-radius:50%;background:#ffdf9b;box-shadow:0 0 8px #f3b867;animation:wellness-ember 11s ease-in-out infinite;opacity:.65;}
 .wellness-season-art--essence {right:10px;top:8px;width:clamp(90px,12vw,165px);aspect-ratio:220/175;background-image:url("/seasonal/christmas/essence.svg");filter:drop-shadow(0 2px 4px #30211655);}
-.wellness-season-art--lotus,.wellness-season-art--stone,.wellness-season-art--sound,.wellness-season-art--rest,.wellness-season-art--body {right:5px;top:6px;width:clamp(75px,8vw,112px);aspect-ratio:145/130;filter:drop-shadow(0 1px 3px #241914aa);}
-.wellness-season-art--lotus {background-image:url("/seasonal/christmas/lotus.svg");}
-.wellness-season-art--stone {background-image:url("/seasonal/christmas/stone.svg");}
-.wellness-season-art--sound {background-image:url("/seasonal/christmas/sound.svg");}
-.wellness-season-art--rest {background-image:url("/seasonal/christmas/rest.svg");}
-.wellness-season-art--body {background-image:url("/seasonal/christmas/body.svg");}
 .wellness-christmas .pillars .section-heading-row,.wellness-christmas .sensory-gallery .section-heading-row {padding-top:70px;}
 .wellness-season-art--pillars {left:0;top:0;width:148px;aspect-ratio:260/140;background-image:url("/seasonal/christmas/pillars.svg");}
 .wellness-season-art--gallery {left:0;top:0;width:148px;aspect-ratio:250/125;background-image:url("/seasonal/christmas/gallery.svg");}
@@ -91,7 +85,6 @@ body.wellness-christmas {
  .wellness-season-art--pillars,.wellness-season-art--gallery{width:115px;}
  .wellness-christmas .values-intro,.wellness-christmas .questions-intro{padding-top:58px;}
  .wellness-season-art--closing{left:10px;bottom:15px;width:112px;opacity:.55;}
- .wellness-season-art--lotus,.wellness-season-art--stone,.wellness-season-art--sound,.wellness-season-art--rest,.wellness-season-art--body{width:82px;}
  .wellness-christmas .closing{padding-bottom:125px;}
 }
 @media(prefers-reduced-motion:reduce){
@@ -141,4 +134,69 @@ body.wellness-christmas {
 }
 @media(prefers-reduced-motion:reduce){
  .wellness-divider-lights i {animation:none;opacity:.65;}
+}
+
+/* Christmas experience cards: a dedicated garland rail keeps every photo pristine.
+   The padding reserves space for the decoration at every grid breakpoint. */
+.wellness-christmas .experience-card {
+  position:relative;
+  isolation:isolate;
+  --wellness-garland-height:52px;
+  padding-top:var(--wellness-garland-height);
+}
+.wellness-christmas .experience-art {border-bottom-color:#c99e63;}
+.wellness-christmas .wellness-experience-garland {
+  position:absolute;inset:0 0 auto;height:var(--wellness-garland-height);
+  box-sizing:border-box;
+  display:flex;align-items:center;
+  padding:0 11px 0 14px;gap:9px;
+  background:linear-gradient(110deg,#344f3c,#435942 58%,#354a36);
+  border-bottom:1px solid #d5ae73;
+  box-shadow:inset 0 -1px 0 #edc99038;
+  translate:none;rotate:none;transform-origin:center;
+  overflow:hidden;z-index:2;
+}
+.wellness-experience-garland--lotus {--wellness-card-ornament:url("/seasonal/christmas/lotus.svg");}
+.wellness-experience-garland--stone {--wellness-card-ornament:url("/seasonal/christmas/stone.svg");}
+.wellness-experience-garland--sound {--wellness-card-ornament:url("/seasonal/christmas/sound.svg");}
+.wellness-experience-garland--rest {--wellness-card-ornament:url("/seasonal/christmas/rest.svg");}
+.wellness-experience-garland--body {--wellness-card-ornament:url("/seasonal/christmas/body.svg");}
+.wellness-experience-lights {position:relative;flex:1;min-width:0;height:40px;margin-top:3px;}
+.wellness-experience-lights svg {display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#d9b780aa;stroke-width:1;vector-effect:non-scaling-stroke;}
+.wellness-experience-lights path {vector-effect:non-scaling-stroke;}
+.wellness-experience-bulb {
+  position:absolute;width:5px;height:8px;border-radius:55% 55% 48% 48%;
+  translate:-50% 0;background:#fff3ce;
+  box-shadow:0 0 4px 1px #ffdf95,0 0 10px 2px #f4c77470;
+  transform-origin:50% 0;
+  animation:wellness-garland-twinkle 4.5s ease-in-out infinite alternate;
+}
+.wellness-experience-bulb::before {content:"";position:absolute;top:-2px;left:1px;width:3px;height:3px;border-radius:1px;background:#a98552;}
+.wellness-experience-bulb--amber {background:#f9cb80;box-shadow:0 0 5px 1px #f5bd66,0 0 11px 2px #e7ab5866;}
+.wellness-experience-ornament {
+  width:67px;height:50px;flex:none;
+  background:var(--wellness-card-ornament) center/contain no-repeat;
+  filter:drop-shadow(0 1px 2px #211a1470);
+  transform:rotate(var(--season-angle,0deg)) translateY(var(--season-y,0px));
+  transition:transform .3s ease-out,filter .3s;
+}
+.wellness-christmas .experience-card[data-season-hover="true"] > .wellness-experience-garland,
+.wellness-christmas .experience-card[data-season-pulse="true"] > .wellness-experience-garland {filter:none;animation:none;}
+.wellness-christmas .experience-card:is([data-season-hover="true"],[data-season-pulse="true"]) .wellness-experience-bulb {
+  box-shadow:0 0 5px 2px #fff0bc,0 0 13px 3px #f6ca8188;
+}
+.wellness-christmas .experience-card[data-season-pulse="true"] .wellness-experience-ornament {
+  animation:wellness-season-pulse .9s ease-out;
+}
+@keyframes wellness-garland-twinkle {from{opacity:.52;}to{opacity:1;}}
+@media(max-width:740px){
+  .wellness-christmas .experience-card {--wellness-garland-height:48px;}
+  .wellness-christmas .wellness-experience-garland {padding-inline:9px 5px;gap:6px;}
+  .wellness-experience-ornament {width:58px;height:45px;}
+  .wellness-experience-garland--body .wellness-experience-bulb:nth-of-type(2n) {display:none;}
+  .wellness-experience-bulb {width:4px;height:7px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .wellness-experience-ornament {transform:none;transition:none;}
+  .wellness-experience-bulb {opacity:.95;animation:none;}
 }

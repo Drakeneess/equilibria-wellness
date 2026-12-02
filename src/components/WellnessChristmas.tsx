@@ -10,11 +10,11 @@ const scenes = [
   ["header", ".site-header .header-content"],
   ["hero", ".hero-visual"],
   ["essence", ".intro-aside .intro-photo"],
-  ["lotus", ".experience-card--lotus .experience-art"],
-  ["stone", ".experience-card--stone .experience-art"],
-  ["sound", ".experience-card--sound .experience-art"],
-  ["rest", ".experience-card--rest .experience-art"],
-  ["body", ".experience-card--body .experience-art"],
+  ["lotus", ".experience-card--lotus"],
+  ["stone", ".experience-card--stone"],
+  ["sound", ".experience-card--sound"],
+  ["rest", ".experience-card--rest"],
+  ["body", ".experience-card--body"],
   ["pillars", ".pillars .section-heading-row"],
   ["gallery", ".sensory-gallery .section-heading-row"],
   ["woodland-divider", ".wellness-season-divider--woodland"],
@@ -34,7 +34,30 @@ const particles = Array.from({ length: 24 }, (_, i) => ({
   size: 2 + i % 4, delay: -(i * 1.7), duration: 8 + i % 7,
 }));
 
+const experienceScenes = new Set<Scene>(["lotus", "stone", "sound", "rest", "body"]);
+
+// Keep all seasonal artwork in its own card-header rail, never on the photograph.
+function ExperienceGarland({ scene }: { scene: Scene }) {
+  const count = scene === "body" ? 24 : 16;
+  return <div className={"wellness-season-art wellness-experience-garland wellness-experience-garland--" + scene} aria-hidden="true">
+    <div className="wellness-experience-lights">
+      <svg viewBox="0 0 1000 40" preserveAspectRatio="none" focusable="false">
+        <path d="M0 7 Q125 37 250 7 Q375 37 500 7 Q625 37 750 7 Q875 37 1000 7" />
+      </svg>
+      {Array.from({length:count}, (_, i) => {
+        const x = 2 + i * 96 / (count - 1);
+        const t = (x % 25) / 25;
+        const y = (7 + 60 * t * (1 - t)) / 40 * 100;
+        return <i key={i} className={"wellness-experience-bulb" + (i % 3 === 1 ? " wellness-experience-bulb--amber" : "")}
+          style={{left:x+"%",top:y+"%",animationDelay:-(i*1.13%5)+"s",animationDuration:(3.8+i%4*.55)+"s"}} />;
+      })}
+    </div>
+    <span className="wellness-experience-ornament"/>
+  </div>;
+}
+
 function Ornament({ scene }: { scene: Scene }) {
+  if (experienceScenes.has(scene)) return <ExperienceGarland scene={scene}/>;
   if (scene === "footer") return <div className="wellness-holiday-footer shell">
     <div className="wellness-season-art wellness-season-art--footer" aria-hidden="true"/>
     <p>Felices fiestas</p><span>Que esta Navidad encuentres tiempo para respirar, escuchar y volver a tu centro.</span>
