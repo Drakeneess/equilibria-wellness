@@ -195,3 +195,46 @@
 .ny-metal-star {clip-path:none;background: url("/seasonal/new-year/star.svg") center/contain no-repeat;}
 .ny-corner-illustration {position:absolute;inset:0;background:url("/seasonal/new-year/corner.svg") center/contain no-repeat;z-index:1;filter:drop-shadow(0 4px 5px #30200f44);}
 .ny-corner .ny-sparks {z-index:2;}
+
+/* Interactive celebration: independent transform channels preserve the existing twinkle. */
+.ny-corner-illustration {
+  transform-origin:30% 30%;
+  animation:ny-ornament-sway 6.8s ease-in-out infinite alternate;
+  translate:calc(var(--ny-x,0)*8px) calc(var(--ny-y,0)*6px);
+  transition:translate .22s ease-out,filter .3s ease;
+}
+.ny-corner--right .ny-corner-illustration {animation-delay:-3.4s;}
+.ny-hero-back>.ny-sparks,.ny-dark-art>.ny-sparks {
+  translate:calc(var(--ny-x,0)*-12px) calc(var(--ny-y,0)*-8px);
+  transition:translate .3s ease-out;
+}
+.ny-spark--foil {animation-name:ny-foil-drift;}
+.ny-spark--star {animation-name:ny-star-glint;}
+.ny-metal-star {transition:filter .25s ease,translate .25s ease;translate:calc(var(--ny-x,0)*3px) calc(var(--ny-y,0)*3px);}
+.ny-card-rail::after,.ny-greeting::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,#fff4c733 48%,transparent 72%);
+  transform:translateX(-110%);opacity:0;transition:transform .85s ease,opacity .3s ease;
+}
+.wellness-new-year :is(.experience-card,.hero-copy):is(:hover,:focus-within) :is(.ny-card-rail,.ny-greeting)::after {
+  transform:translateX(110%);opacity:1;
+}
+@media(hover:hover) {
+  .wellness-new-year :is(.hero-visual,.experience-card,.pillar-card,.wellness-season-divider,.closing):hover .ny-metal-star {filter:drop-shadow(0 0 9px #f5d99baa) brightness(1.18);}
+  .wellness-new-year :is(.hero-visual,.wellness-season-divider,.closing):hover .ny-corner-illustration {filter:drop-shadow(0 0 10px #f5d99b88) brightness(1.12);}
+}
+[data-ny-pulse="true"] :is(.ny-corner-illustration,.ny-metal-star,.ny-spark--star,.ny-lights i) {
+  animation:ny-celebrate .85s ease-out both;
+}
+[data-ny-pulse="true"] .ny-burst {animation:ny-celebrate-burst .85s ease-out both;}
+@keyframes ny-ornament-sway {from{transform:rotate(-3deg) translateY(-2px)}to{transform:rotate(3deg) translateY(3px)}}
+@keyframes ny-foil-drift {from{opacity:.4;transform:translateY(-4px) rotate(-18deg)}to{opacity:.95;transform:translateY(7px) rotate(22deg)}}
+@keyframes ny-star-glint {from{opacity:.35;transform:scale(.65)}to{opacity:1;transform:scale(1.18)}}
+@keyframes ny-celebrate {0%,100%{transform:scale(1);filter:brightness(1)}35%{transform:scale(1.12);filter:brightness(1.4) drop-shadow(0 0 6px #ffe3a2)}}
+@keyframes ny-celebrate-burst {0%{opacity:.35;transform:scale(.78)}45%{opacity:.9;transform:scale(1.12)}100%{opacity:var(--ny-burst-opacity);transform:scale(1)}}
+[data-ny-visible="false"] .ny-corner-illustration {animation-play-state:paused;}
+@media(prefers-reduced-motion:reduce) {
+  .ny-corner-illustration,.ny-metal-star,.ny-spark,.ny-burst,.ny-lights i {animation:none!important;translate:none!important;transition:none!important;}
+  .ny-hero-back>.ny-sparks,.ny-dark-art>.ny-sparks {translate:none;transition:none;}
+  .ny-card-rail::after,.ny-greeting::after {display:none;}
+}

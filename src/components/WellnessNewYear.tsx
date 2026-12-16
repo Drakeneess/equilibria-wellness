@@ -156,7 +156,47 @@ export function WellnessNewYear() {
       });
     }, { rootMargin: "100px" }) : null;
     nodes.forEach(({node}) => observer?.observe(node));
+    // Local pointer parallax and a brief celebration on deliberate activation.
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const unique = [...new Set(nodes.map(({node}) => node))];
+    const cleanups = unique.map(node => {
+      let frame = 0, timer = 0;
+      let x = 0, y = 0;
+      const move = (event: PointerEvent) => {
+        if (reduced.matches || event.pointerType !== "mouse") return;
+        const rect = node.getBoundingClientRect();
+        x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / Math.max(rect.width, 1) * 2 - 1));
+        y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / Math.max(rect.height, 1) * 2 - 1));
+        if (!frame) frame = window.requestAnimationFrame(() => {
+          frame = 0;
+          node.style.setProperty("--ny-x", x.toFixed(3));
+          node.style.setProperty("--ny-y", y.toFixed(3));
+        });
+      };
+      const leave = () => {
+        window.cancelAnimationFrame(frame); frame = 0;
+        node.style.removeProperty("--ny-x"); node.style.removeProperty("--ny-y");
+      };
+      const pulse = (event: MouseEvent) => {
+        if (reduced.matches || !(event.target instanceof Element)) return;
+        // Only the closest decorated container reacts; no duplicate ancestor bursts.
+        if (unique.some(n => n !== node && node.contains(n) && n.contains(event.target as Node))) return;
+        node.dataset.nyPulse = "true";
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => { delete node.dataset.nyPulse; }, 850);
+      };
+      node.addEventListener("pointermove", move, { passive: true });
+      node.addEventListener("pointerleave", leave);
+      node.addEventListener("click", pulse);
+      return () => {
+        leave(); window.clearTimeout(timer); delete node.dataset.nyPulse;
+        node.removeEventListener("pointermove", move);
+        node.removeEventListener("pointerleave", leave);
+        node.removeEventListener("click", pulse);
+      };
+    });
     return () => {
+      cleanups.forEach(cleanup => cleanup());
       observer?.disconnect();
       nodes.forEach(({node}) => { delete node.dataset.nyVisible; });
     };
