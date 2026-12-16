@@ -6,7 +6,7 @@ function ExperienceCard({ item, number }: { item: Experience; number: number }) 
     <article className={`experience-card experience-card--${item.motif}`} id={item.id}>
       <div className="experience-art experience-art--photo">
         <span className="experience-number">{String(number).padStart(2, "0")}</span>
-        <img className="experience-photo" src={`/images/experiences/${item.id}.webp`} alt={`Imagen referencial de ${item.name}`} loading="lazy" decoding="async" />
+        <img className="experience-photo" src={`/images/experiences/${item.id}.webp`} alt={`Imagen referencial de ${item.name}: ${item.subtitle}`} loading="lazy" decoding="async" />
         <span className="experience-duration"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>{item.duration} min</span>
       </div>
       <div className="experience-body">
@@ -29,8 +29,8 @@ export function ExperienceSection() {
     <section className="experiences section-light" id="experiencias" aria-labelledby="experiences-title">
       <div className="shell">
         <div className="section-heading-row experience-heading">
-          <div><div className="eyebrow">02 / NUESTRAS EXPERIENCIAS</div><h2 className="section-title" id="experiences-title">Elige tu momento de <em>bienestar.</em></h2></div>
-          <p>Cinco experiencias que reúnen el sonido, el cuidado corporal y la presencia.</p>
+          <div><div className="eyebrow">02 / NUESTRAS EXPERIENCIAS</div><h2 className="section-title" id="experiences-title">Experiencias de <em>bienestar en La Paz.</em></h2></div>
+          <p>Descubre cinco experiencias de bienestar: sesiones con cuencos y gong, masajes con piedras calientes, relajación guiada y cuidado corporal con valoración fisioterapéutica.</p>
         </div>
         <div className="experience-category"><span className="experience-category-line"/><h3>Experiencias Signature</h3><span>01 — 04</span></div>
         <div className="experience-grid">
