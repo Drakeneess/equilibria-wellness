@@ -23,7 +23,7 @@ export function WellnessNewYear(){
   useEffect(()=>{
     let previous:boolean|undefined;
     const sync=()=>{
-      const now=Date.now(),active=now>=START&&now<END;
+      const now=Date.now(),active=true || (now>=START&&now<END);
       if(active===previous)return;
       previous=active;
       document.body.classList.toggle("wellness-new-year",active);

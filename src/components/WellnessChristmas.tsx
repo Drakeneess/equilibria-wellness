@@ -75,7 +75,7 @@ export function WellnessChristmas() {
   const [targets, setTargets] = useState<Target[]>([]);
   useEffect(() => {
     const sync = () => {
-      const now = Date.now(), enabled = now >= START && now < END;
+      const now = Date.now(), enabled = false && now >= START && now < END;
       setActive(enabled);
       document.body.classList.toggle("wellness-christmas", enabled);
     };
