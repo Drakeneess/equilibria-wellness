@@ -55,9 +55,7 @@ function Star({ className = "" }: { className?: string }) {
 
 function Corner({ side }: { side: "left" | "right" }) {
   return <div className={"ny-corner ny-corner--" + side} aria-hidden="true">
-    <i className="ny-arc ny-arc--outer"/><i className="ny-arc ny-arc--inner"/>
-    <span className="ny-ribbon ny-ribbon--one"/><span className="ny-ribbon ny-ribbon--two"/>
-    <Star className="ny-corner-star"/><Star className="ny-corner-star-small"/>
+    <span className="ny-corner-illustration"/>
     <Sparks count={13} confetti/>
   </div>;
 }
