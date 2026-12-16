@@ -29,8 +29,8 @@ export function ExperienceSection() {
     <section className="experiences section-light" id="experiencias" aria-labelledby="experiences-title">
       <div className="shell">
         <div className="section-heading-row experience-heading">
-          <div><div className="eyebrow">02 / NUESTRAS EXPERIENCIAS</div><h2 className="section-title" id="experiences-title">Elige tu momento de <em>bienestar.</em></h2></div>
-          <p>Cinco experiencias que reúnen el sonido, el cuidado corporal y la presencia.</p>
+          <div><div className="eyebrow">02 / NUESTRAS EXPERIENCIAS</div><h2 className="section-title" id="experiences-title">Experiencias de <em>bienestar en La Paz.</em></h2></div>
+          <p>Descubre cinco experiencias de bienestar: sesiones con cuencos y gong, masajes con piedras calientes, relajación guiada y cuidado corporal con valoración fisioterapéutica.</p>
         </div>
         <div className="experience-category"><span className="experience-category-line"/><h3>Experiencias Signature</h3><span>01 — 04</span></div>
         <div className="experience-grid">
