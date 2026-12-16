@@ -1,35 +1,199 @@
-/* New Year 2027 — independent of Christmas, Bolivia local time. */
-.wellness-new-year {--ny-gold:#d8b579;--ny-forest:#263b34;--ny-ivory:#fff7e9;}
-.wellness-new-year .hero {background:radial-gradient(ellipse at 80% 20%,#6e6244 0%,transparent 55%),linear-gradient(135deg,#202b29,#344b40 60%,#252a25);}
+/* New Year 2027 — independent of Christmas, Bolivia local time.
+   Local stacking contexts: ambient art (0), content (2–5), foreground trim (6).
+   Every decorative layer is inert and has no effect on page interactions. */
+.wellness-new-year {
+  --ny-gold:#d8b579;
+  --ny-forest:#263b34;
+  --ny-ivory:#fff7e9;
+  --ny-metal:linear-gradient(135deg,#fff5cf 0%,#e9c587 28%,#a8783d 49%,#fce6ad 70%,#c69a56 100%);
+}
+.wellness-new-year .hero {
+  isolation:isolate;
+  background:radial-gradient(ellipse at 80% 20%,#82704b 0%,transparent 46%),radial-gradient(ellipse at 15% 75%,#ad89552b,transparent 45%),linear-gradient(135deg,#202b29,#344b40 60%,#252a25);
+}
+.wellness-new-year .hero-layout {z-index:2;}
 .wellness-new-year .hero-copy h1 em,.wellness-new-year .hero-copy .eyebrow {color:#efd19a;}
 .wellness-new-year .hero-copy>p,.wellness-new-year .hero-micro,.wellness-new-year .hero-bottom {color:#f2e5ce;}
-.wellness-new-year .hero-visual {position:relative;}
-.ny-greeting {margin-top:24px;border-top:1px solid #d8b57966;padding-top:16px;color:#efd19a;display:grid;gap:3px;}
-.ny-greeting span {text-transform:uppercase;letter-spacing:.24em;font-size:10px;}
-.ny-greeting strong {font:400 clamp(44px,6vw,78px)/1 var(--serif);letter-spacing:.04em;}
-.ny-greeting p {margin:0;font-size:14px;color:#fff0d8;}
-.ny-hero-art {position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
-.ny-fireworks {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:#f4d49a;opacity:.8;}
-.ny-burst {animation:ny-glow 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
-.ny-stars {position:absolute;inset:0;pointer-events:none;overflow:hidden;}
-.ny-stars i {position:absolute;border-radius:50%;background:#fff1c7;box-shadow:0 0 7px 2px #e8bf7970;animation:ny-twinkle 4s ease-in-out infinite alternate;}
-.wellness-new-year .intro,.wellness-new-year .experiences,.wellness-new-year .pillars,.wellness-new-year .sensory-gallery,.wellness-new-year .values,.wellness-new-year .questions {background:linear-gradient(135deg,#f7f3e8,#e9eadd);}
+.wellness-new-year .site-header {border-bottom-color:#f0c98270;}
+.ny-header-art,.ny-hero-back,.ny-hero-art,.ny-card-ornaments,.ny-edge-art,.ny-pillar-art,.ny-dark-art {
+  position:absolute;inset:0;pointer-events:none;user-select:none;
+}
+.ny-header-art {inset:auto 0 -3px;height:6px;z-index:1;}
+.ny-header-art .ny-metal-star {position:absolute;width:15px;height:15px;top:-5px;left:2.5%;}
+.ny-header-art .ny-metal-star:last-child {left:auto;right:2.5%;}
+.ny-lights {position:absolute;height:7px;left:0;right:0;top:50%;transform:translateY(-50%);}
+.ny-lights::before {content:"";position:absolute;inset:3px 0 auto;height:1px;background:linear-gradient(90deg,transparent,#c9a063,#ffefbf,#c9a063,transparent);}
+.ny-lights i {position:absolute;width:5px;height:5px;top:1px;border-radius:50%;background:#fff1b8;box-shadow:0 0 7px 2px #f6d293b3;animation:ny-twinkle 4.5s ease-in-out infinite alternate;}
+.ny-lights i:nth-child(3n) {background:#fffaf0;box-shadow:0 0 9px 2px #fff3c99c;}
+.ny-sparks {position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.ny-spark {position:absolute;display:block;animation:ny-twinkle 4s ease-in-out infinite alternate;}
+.ny-spark--light {border-radius:50%;background:#fff2cc;box-shadow:0 0 8px 2px #e9b97688;}
+.ny-spark--foil {border-radius:1px;background:var(--ny-metal);box-shadow:0 0 5px #eccb6970;}
+.ny-spark--star,.ny-metal-star {
+  background:var(--ny-metal);
+  clip-path:polygon(50% 0%,59% 36%,86% 14%,64% 41%,100% 50%,64% 59%,86% 86%,59% 64%,50% 100%,41% 64%,14% 86%,36% 59%,0% 50%,36% 41%,14% 14%,41% 36%);
+}
+.ny-metal-star {display:block;filter:drop-shadow(0 0 6px #d8b57980);animation:ny-star 6s ease-in-out infinite alternate;}
+.ny-burst {
+  position:absolute;width:clamp(100px,18vw,260px);aspect-ratio:1;display:block;opacity:.7;
+  --ny-burst-opacity:.7;color:#e6c280;animation:ny-bloom 7s ease-in-out infinite;transform-origin:center;
+}
+.ny-burst::before,.ny-burst::after,.ny-burst i,.ny-burst b {
+  content:"";display:block;position:absolute;border-radius:50%;inset:0;
+  background:repeating-conic-gradient(from 0deg,transparent 0deg 16deg,currentColor 16.5deg 17.25deg,transparent 18deg 20deg);
+  mask-image:radial-gradient(circle,transparent 0 19%,#000 29% 54%,transparent 70%);
+}
+.ny-burst::after {inset:13%;rotate:10deg;color:#fff0c6;opacity:.8;}
+.ny-burst i {inset:27%;rotate:17deg;color:#fff8de;}
+.ny-burst b {inset:43%;background:radial-gradient(circle,#fff6df 0%,#f8db9d 18%,transparent 65%);mask-image:none;}
+.ny-burst--left{left:2%;top:6%;}
+.ny-burst--right {right:2%;bottom:3%;animation-delay:-2.8s;}
+.ny-burst--small {width:clamp(70px,11vw,145px);right:23%;top:12%;animation-delay:-4.8s;}
+.ny-hero-back {z-index:0;overflow:hidden;}
+.ny-hero-back>.ny-sparks {opacity:.65;}
+.ny-hero-back>.ny-burst--left {left:-5%;top:13%;width:clamp(180px,32vw,480px);--ny-burst-opacity:.3;}
+.ny-hero-back>.ny-burst--right {right:-7%;bottom:-4%;width:clamp(180px,35vw,520px);--ny-burst-opacity:.37;}
+.ny-hero-back>.ny-burst--small {right:7%;top:10%;}
+.ny-halo {position:absolute;right:-7%;top:7%;width:57vw;aspect-ratio:1;border-radius:50%;border:1px solid #e9bd7950;box-shadow:0 0 0 36px #d8b5790d,0 0 0 76px #d8b5790b,0 0 0 110px #d8b57908;}
+.ny-greeting {
+  position:relative;isolation:isolate;overflow:hidden;margin-top:24px;padding:15px 22px 18px;
+  width:min(100%,390px);border:1px solid #d8b57970;border-radius:3px;
+  background:linear-gradient(110deg,#1f2f2b9c,#5e65465e);box-shadow:0 10px 24px #17251b44,inset 0 0 30px #e9c4870b;color:#efd19a;
+}
+.ny-greeting-copy {position:relative;z-index:2;display:grid;gap:3px;}
+.ny-greeting-copy>span {text-transform:uppercase;letter-spacing:.24em;font-size:10px;}
+.ny-greeting-copy>strong {font:400 clamp(50px,6vw,88px)/.98 var(--serif);letter-spacing:.025em;color:#f4dda3;text-shadow:0 3px 20px #dfb76b55;}
+.ny-greeting-copy>p {margin:0;font-size:14px;color:#fff0d8;}
+.ny-greeting-art {position:absolute;inset:0 0 0 55%;z-index:1;}
+.ny-greeting-art>.ny-metal-star {position:absolute;width:58px;height:58px;right:15%;top:22%;opacity:.9;}
+.ny-greeting-art>.ny-metal-star:nth-child(2) {width:23px;height:23px;top:62%;right:52%;animation-delay:-3s;}
+.wellness-new-year .hero-visual {isolation:isolate;position:relative;}
+.wellness-new-year .hero-visual img {position:relative;z-index:1;}
+.wellness-new-year .hero-visual::after {z-index:2;}
+.wellness-new-year .hero-visual__frame {z-index:3;border-color:#ecd19a9c;box-shadow:0 0 16px #e8c27c2c;}
+.ny-hero-art {z-index:6;overflow:visible;}
+.ny-corner {position:absolute;width:clamp(125px,17vw,230px);aspect-ratio:1;isolation:isolate;pointer-events:none;}
+.ny-corner--left {left:-3%;top:0;}
+.ny-corner--right {right:-3%;bottom:0;rotate:180deg;}
+.ny-arc {position:absolute;border:1px solid #eac17c99;border-right-color:transparent;border-bottom-color:transparent;border-radius:50%;inset:12%;rotate:-23deg;}
+.ny-arc--inner {inset:22%;border-color:#fff0bf70 transparent transparent #fff0bf70;}
+.ny-ribbon {position:absolute;display:block;height:14%;width:62%;border-radius:50% 5% 60% 7%;background:linear-gradient(175deg,#fff0c6,#b18346 36%,#f7d89a 58%,#9b6b33);box-shadow:0 7px 15px #30200f55;transform-origin:left center;}
+.ny-ribbon--one {left:10%;top:31%;rotate:-25deg;}
+.ny-ribbon--two {left:18%;top:46%;width:45%;rotate:-66deg;opacity:.86;}
+.ny-corner-star {position:absolute;width:38%;height:38%;left:2%;top:7%;z-index:3;}
+.ny-corner-star-small {position:absolute;width:16%;height:16%;left:54%;top:14%;z-index:3;animation-delay:-3s;}
+.ny-corner .ny-sparks {z-index:2;}
+.ny-hero-art>.ny-corner--left {left:-7%;top:-4%;}
+.ny-hero-art>.ny-corner--right {right:-7%;bottom:-5%;}
+.ny-frame-star {width:36px;height:36px;position:absolute;top:8%;right:6%;animation-delay:-2s;}
+.ny-frame-line {position:absolute;inset:-5px -5px 5px 5px;border-radius:52% 52% 3px 3px/44% 44% 3px 3px;border:1px solid #f7dca55c;}
+.wellness-new-year :is(.intro,.experiences,.pillars,.sensory-gallery,.values,.questions) {
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(135deg,#f7f3e8,#e9eadd);
+}
+.wellness-new-year :is(.intro,.experiences,.pillars,.sensory-gallery,.values,.questions)>.shell {position:relative;z-index:2;}
 .wellness-new-year .experiences {padding-top:clamp(45px,6vw,85px);}
 .wellness-new-year .section-title em {color:#344f3c;}
-.wellness-new-year .experience-card {position:relative;isolation:isolate;padding-top:38px;border-color:#b89a67;background:#fff9ef;box-shadow:0 9px 24px #49332615;}
-.ny-card-rail {position:absolute;inset:0 0 auto;height:38px;background:linear-gradient(100deg,#263b34,#53604b,#263b34);border-bottom:1px solid #d8b579;display:flex;align-items:center;gap:12px;padding:0 15px;color:#ffe0a2;pointer-events:none;}
-.ny-card-rail span {position:relative;font-size:22px;}
-.ny-rail-line {flex:1;height:1px;background:linear-gradient(90deg,transparent,#d8b579,transparent);}
-.wellness-new-year .experience-card:hover .ny-stars i {box-shadow:0 0 9px 3px #f7d89a99;}
-.wellness-new-year .wellness-season-divider {display:grid;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#4c5945,#263b34);color:#efd19a;min-height:180px;place-items:center;}
-.ny-divider-content {position:relative;width:100%;min-height:180px;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;padding:30px 15px;}
-.ny-divider-content span {position:relative;font-size:11px;text-transform:uppercase;letter-spacing:.22em;}
-.ny-divider-content strong {position:relative;font:400 clamp(32px,5vw,64px)/1.15 var(--serif);color:#fff1d5;}
-.wellness-new-year .closing,.wellness-new-year .footer {background:linear-gradient(130deg,#263b34,#202b29);color:#f4e5ce;}
-.ny-footer {position:relative;overflow:hidden;text-align:center;padding:30px 20px;border-top:1px solid #d8b57966;color:#efd19a;}
-.ny-footer strong {position:relative;font:400 clamp(26px,4vw,42px)/1.2 var(--serif);}
-.ny-footer p {position:relative;color:#f4e5ce;font-size:14px;}
-@keyframes ny-twinkle {from{opacity:.3}to{opacity:1}}
-@keyframes ny-glow {0%,100%{opacity:.25;scale:.92}50%{opacity:.9;scale:1}}
-@media(max-width:740px){.ny-greeting{margin-top:16px}.ny-card-rail{height:34px}.wellness-new-year .experience-card{padding-top:34px}.ny-divider-content{min-height:150px}.ny-hero-art .ny-stars i:nth-child(even){display:none}}
-@media(prefers-reduced-motion:reduce){.ny-stars i,.ny-burst{animation:none;opacity:.75}}
+.ny-edge-art {z-index:0;overflow:hidden;}
+.ny-edge {position:absolute;top:0;bottom:0;width:clamp(44px,5vw,88px);}
+.ny-edge--left {left:0;}
+.ny-edge--right {right:0;}
+.ny-edge .ny-sparks {opacity:.7;}
+.ny-edge .ny-spark--light {background:#ad7c3f;box-shadow:0 0 5px #ddbc7a7a;}
+.ny-edge>.ny-metal-star {position:absolute;width:44px;height:44px;top:30%;left:-9px;opacity:.6;}
+.ny-edge--right>.ny-metal-star {left:auto;right:-9px;top:65%;}
+.ny-edge>.ny-burst {color:#b38a4d;width:160px;--ny-burst-opacity:.22;top:auto;bottom:0;}
+.ny-edge--left>.ny-burst {left:-112px;}
+.ny-edge--right>.ny-burst {right:-112px;top:0;bottom:auto;}
+.wellness-new-year .experience-card {
+  position:relative;isolation:isolate;padding-top:52px;border-color:#b89a67;background:#fff9ef;
+  box-shadow:0 9px 24px #49332615;
+}
+.ny-card-ornaments {z-index:6;}
+.ny-card-rail {
+  position:absolute;inset:0 0 auto;height:52px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 45%,#7b7550,transparent 75%),linear-gradient(100deg,#263b34,#405647,#263b34);
+  border-bottom:1px solid #d8b579;box-shadow:0 3px 8px #392a1744;
+}
+.ny-card-rail .ny-lights {top:76%;left:38px;right:38px;}
+.ny-card-rail>.ny-sparks {opacity:.72;}
+.ny-rail-line {position:absolute;left:42px;right:42px;top:20%;height:1px;background:linear-gradient(90deg,transparent,#d8b579,transparent);}
+.ny-rail-star,.ny-rail-star-alt {position:absolute;width:38px;height:38px;left:7px;top:3px;z-index:2;}
+.ny-rail-star-alt {left:auto;right:7px;animation-delay:-2.5s;}
+.ny-rail-center {position:absolute;left:50%;top:37%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;}
+.ny-rail-center>.ny-metal-star {width:21px;height:21px;animation-delay:-1.5s;}
+.ny-rail-center>i {width:30px;height:1px;background:#ead49e9c;}
+.ny-card-corner {position:absolute;bottom:5px;width:18px;height:18px;border-bottom:2px solid #c5a05e9c;}
+.ny-card-corner--left {left:5px;border-left:2px solid #c5a05e9c;}
+.ny-card-corner--right {right:5px;border-right:2px solid #c5a05e9c;}
+.wellness-new-year .experience-card:hover .ny-lights i {box-shadow:0 0 10px 3px #f7d89a99;}
+.wellness-new-year .pillar-card {isolation:isolate;border-color:#c7aa77;}
+.wellness-new-year .pillar-card__top,.wellness-new-year .pillar-card__bottom {position:relative;z-index:2;}
+.ny-pillar-art {inset:0;z-index:0;overflow:hidden;}
+.ny-pillar-art>.ny-burst {width:140px;right:-60px;top:78px;--ny-burst-opacity:.26;color:#9d7942;}
+.ny-pillar-art>.ny-metal-star {position:absolute;width:32px;height:32px;bottom:12px;right:12px;}
+.ny-pillar-art>.ny-sparks {inset:0 0 auto;height:35%;opacity:.65;}
+.wellness-new-year .wellness-season-divider {
+  display:grid;position:relative;isolation:isolate;overflow:hidden;place-items:center;color:#efd19a;
+  background:radial-gradient(ellipse at center,#6a6945,#293c35 67%);border-block:1px solid #ac8c53;
+}
+.ny-divider-content {position:relative;isolation:isolate;width:100%;min-height:235px;display:grid;place-items:center;text-align:center;padding:36px 18px;}
+.ny-divider-content>.ny-sparks {opacity:.72;}
+.ny-divider-content>.ny-burst {width:clamp(160px,25vw,345px);}
+.ny-divider-content>.ny-burst--left {left:8%;top:-15%;}
+.ny-divider-content>.ny-burst--right {right:8%;bottom:-20%;}
+.ny-divider-content>.ny-corner--left {left:-35px;top:-20px;}
+.ny-divider-content>.ny-corner--right {right:-35px;bottom:-20px;}
+.ny-divider-copy {position:relative;z-index:3;display:grid;justify-items:center;gap:10px;padding:18px 28px;background:radial-gradient(ellipse,#34443ad9 0%,#34443a80 45%,transparent 75%);}
+.ny-divider-copy>span {font-size:11px;text-transform:uppercase;letter-spacing:.22em;color:#ffe3ad;}
+.ny-divider-copy>strong {font:400 clamp(32px,5vw,70px)/1.15 var(--serif);color:#fff1d5;text-shadow:0 3px 15px #2f2919;}
+.wellness-new-year .interlude,.wellness-new-year .closing,.wellness-new-year .footer {background:radial-gradient(ellipse at center,#485344,#263b34 70%,#202b29);color:#f4e5ce;}
+.wellness-new-year .interlude,.wellness-new-year .closing {isolation:isolate;overflow:hidden;}
+.wellness-new-year .closing-content,.wellness-new-year .interlude-content {z-index:2;}
+.ny-dark-art {z-index:0;overflow:hidden;}
+.ny-dark-art>.ny-sparks {opacity:.55;}
+.ny-dark-art>.ny-burst--left {left:4%;top:5%;}
+.ny-dark-art>.ny-burst--right {right:3%;bottom:4%;}
+.ny-dark-art>.ny-corner--left {left:-12px;top:-20px;}
+.ny-dark-art>.ny-corner--right {right:-12px;bottom:-20px;}
+.ny-footer {position:relative;isolation:isolate;overflow:hidden;text-align:center;margin-top:28px;padding:38px 20px 27px;border-top:1px solid #d8b57966;color:#efd19a;}
+.ny-footer>.ny-burst {width:155px;--ny-burst-opacity:.45;}
+.ny-footer>strong {position:relative;z-index:2;font:400 clamp(26px,4vw,42px)/1.2 var(--serif);}
+.ny-footer>p {position:relative;z-index:2;color:#f4e5ce;font-size:14px;}
+@keyframes ny-twinkle {from {opacity:.4;} to {opacity:1;}}
+@keyframes ny-bloom {0%,100% {opacity:calc(var(--ny-burst-opacity)*.45);transform:scale(.88);} 50% {opacity:var(--ny-burst-opacity);transform:scale(1.04);}}
+@keyframes ny-star {from {opacity:.75;transform:scale(.96);} to {opacity:1;transform:scale(1.03);}}
+[data-ny-visible="false"] :is(.ny-spark,.ny-metal-star,.ny-burst,.ny-lights i) {animation-play-state:paused;}
+@media(max-width:740px) {
+  .ny-header-art .ny-lights i:nth-child(even) {display:none;}
+  .ny-greeting {margin-top:16px;}
+  .ny-hero-back>.ny-sparks {opacity:.4;}
+  .ny-hero-back>.ny-burst--left {left:-19%;top:8%;}
+  .ny-hero-back>.ny-burst--right {right:-15%;bottom:8%;}
+  .ny-hero-art>.ny-corner--left {left:-5%;top:-8%;}
+  .ny-hero-art>.ny-corner--right {right:-4%;bottom:-5%;}
+  .ny-hero-art .ny-corner {width:110px;}
+  .ny-frame-star {width:25px;height:25px;}
+  .ny-frame-line {border-radius:48% 48% 3px 3px/37% 37% 3px 3px;}
+  .ny-card-rail {height:46px;}
+  .wellness-new-year .experience-card {padding-top:46px;}
+  .ny-rail-star,.ny-rail-star-alt {width:32px;height:32px;}
+  .ny-edge {width:24px;}
+  .ny-edge .ny-spark:nth-child(even),.ny-dark-art .ny-spark:nth-child(even),.ny-hero-back .ny-spark:nth-child(even) {display:none;}
+  .ny-edge>.ny-metal-star {width:25px;height:25px;}
+  .ny-divider-content {min-height:185px;}
+  .ny-divider-content>.ny-burst--left {left:-24%;top:-8%;}
+  .ny-divider-content>.ny-burst--right {right:-24%;bottom:-10%;}
+  .ny-divider-content>.ny-corner {width:90px;opacity:.65;}
+  .ny-divider-content>.ny-corner--left {left:-28px;top:-10px;}
+  .ny-divider-content>.ny-corner--right {right:-28px;bottom:-10px;}
+  .ny-dark-art>.ny-burst--left {left:-10%;top:0;}
+  .ny-dark-art>.ny-burst--right {right:-10%;bottom:0;}
+  .ny-dark-art>.ny-corner {width:110px;}
+  .ny-footer>.ny-burst--left {left:-24%;}
+  .ny-footer>.ny-burst--right {right:-24%;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .ny-spark,.ny-metal-star,.ny-lights i {animation:none!important;opacity:.75;}
+  .ny-burst {animation:none!important;opacity:var(--ny-burst-opacity);}
+}
