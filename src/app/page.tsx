@@ -23,8 +23,9 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      <a className="seo-skip-link" href="#main-content">Saltar al contenido principal</a>
       <WellnessHeader />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero-ambient hero-ambient--left" aria-hidden="true" />
           <div className="hero-ambient hero-ambient--right" aria-hidden="true" />
