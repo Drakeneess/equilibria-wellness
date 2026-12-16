@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./institution.css";
 import "./christmas.css";
+import "./new-year.css";
+import { WellnessNewYear } from "@/components/WellnessNewYear";
 import { WellnessChristmas } from "@/components/WellnessChristmas";
 
 export const metadata: Metadata = {
@@ -29,7 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Marcellus&display=swap" rel="stylesheet" />
       </head>
-      <body>{children}<WellnessChristmas /></body>
+      <body>{children}<WellnessChristmas /><WellnessNewYear /></body>
     </html>
   );
 }

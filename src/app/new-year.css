@@ -1,0 +1,35 @@
+/* New Year 2027 — independent of Christmas, Bolivia local time. */
+.wellness-new-year {--ny-gold:#d8b579;--ny-forest:#263b34;--ny-ivory:#fff7e9;}
+.wellness-new-year .hero {background:radial-gradient(ellipse at 80% 20%,#6e6244 0%,transparent 55%),linear-gradient(135deg,#202b29,#344b40 60%,#252a25);}
+.wellness-new-year .hero-copy h1 em,.wellness-new-year .hero-copy .eyebrow {color:#efd19a;}
+.wellness-new-year .hero-copy>p,.wellness-new-year .hero-micro,.wellness-new-year .hero-bottom {color:#f2e5ce;}
+.wellness-new-year .hero-visual {position:relative;}
+.ny-greeting {margin-top:24px;border-top:1px solid #d8b57966;padding-top:16px;color:#efd19a;display:grid;gap:3px;}
+.ny-greeting span {text-transform:uppercase;letter-spacing:.24em;font-size:10px;}
+.ny-greeting strong {font:400 clamp(44px,6vw,78px)/1 var(--serif);letter-spacing:.04em;}
+.ny-greeting p {margin:0;font-size:14px;color:#fff0d8;}
+.ny-hero-art {position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+.ny-fireworks {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke:#f4d49a;opacity:.8;}
+.ny-burst {animation:ny-glow 6s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+.ny-stars {position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.ny-stars i {position:absolute;border-radius:50%;background:#fff1c7;box-shadow:0 0 7px 2px #e8bf7970;animation:ny-twinkle 4s ease-in-out infinite alternate;}
+.wellness-new-year .intro,.wellness-new-year .experiences,.wellness-new-year .pillars,.wellness-new-year .sensory-gallery,.wellness-new-year .values,.wellness-new-year .questions {background:linear-gradient(135deg,#f7f3e8,#e9eadd);}
+.wellness-new-year .experiences {padding-top:clamp(45px,6vw,85px);}
+.wellness-new-year .section-title em {color:#344f3c;}
+.wellness-new-year .experience-card {position:relative;isolation:isolate;padding-top:38px;border-color:#b89a67;background:#fff9ef;box-shadow:0 9px 24px #49332615;}
+.ny-card-rail {position:absolute;inset:0 0 auto;height:38px;background:linear-gradient(100deg,#263b34,#53604b,#263b34);border-bottom:1px solid #d8b579;display:flex;align-items:center;gap:12px;padding:0 15px;color:#ffe0a2;pointer-events:none;}
+.ny-card-rail span {position:relative;font-size:22px;}
+.ny-rail-line {flex:1;height:1px;background:linear-gradient(90deg,transparent,#d8b579,transparent);}
+.wellness-new-year .experience-card:hover .ny-stars i {box-shadow:0 0 9px 3px #f7d89a99;}
+.wellness-new-year .wellness-season-divider {display:grid;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#4c5945,#263b34);color:#efd19a;min-height:180px;place-items:center;}
+.ny-divider-content {position:relative;width:100%;min-height:180px;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center;padding:30px 15px;}
+.ny-divider-content span {position:relative;font-size:11px;text-transform:uppercase;letter-spacing:.22em;}
+.ny-divider-content strong {position:relative;font:400 clamp(32px,5vw,64px)/1.15 var(--serif);color:#fff1d5;}
+.wellness-new-year .closing,.wellness-new-year .footer {background:linear-gradient(130deg,#263b34,#202b29);color:#f4e5ce;}
+.ny-footer {position:relative;overflow:hidden;text-align:center;padding:30px 20px;border-top:1px solid #d8b57966;color:#efd19a;}
+.ny-footer strong {position:relative;font:400 clamp(26px,4vw,42px)/1.2 var(--serif);}
+.ny-footer p {position:relative;color:#f4e5ce;font-size:14px;}
+@keyframes ny-twinkle {from{opacity:.3}to{opacity:1}}
+@keyframes ny-glow {0%,100%{opacity:.25;scale:.92}50%{opacity:.9;scale:1}}
+@media(max-width:740px){.ny-greeting{margin-top:16px}.ny-card-rail{height:34px}.wellness-new-year .experience-card{padding-top:34px}.ny-divider-content{min-height:150px}.ny-hero-art .ny-stars i:nth-child(even){display:none}}
+@media(prefers-reduced-motion:reduce){.ny-stars i,.ny-burst{animation:none;opacity:.75}}
