@@ -5,8 +5,6 @@ import { createPortal } from "react-dom";
 
 const START = Date.parse("2026-12-27T00:00:00-04:00");
 const END = Date.parse("2027-01-03T00:00:00-04:00");
-// Preview branch only. Disable before merging to main.
-const PREVIEW = true;
 
 const scenes = [
   ["header", ".site-header"],
@@ -125,7 +123,7 @@ export function WellnessNewYear() {
   useEffect(() => {
     const sync = () => {
       const now = Date.now();
-      const enabled = PREVIEW || (now >= START && now < END);
+      const enabled = now >= START && now < END;
       document.body.classList.toggle("wellness-new-year", enabled);
       setActive(enabled);
     };
