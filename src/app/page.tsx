@@ -1,3 +1,4 @@
+import { experiences } from "@/data/experiences";
 import { WellnessHeader } from "@/components/WellnessHeader";
 import { InstitutionSection } from "@/components/InstitutionSection";
 import { ExperienceSection } from "@/components/ExperienceSection";
@@ -15,9 +16,13 @@ function RayIcon({ type }: { type: string }) {
   return <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 55C14 46 8 32 11 15c16 0 27 11 30 24M32 55C51 45 56 31 53 15 40 15 28 26 24 39"/><path d="M32 55V19"/></svg>;
 }
 
+const schema = {"@context":"https://schema.org","@graph":[{"@type":"LocalBusiness","@id":"https://www.equilibria.cloud/#business","name":"Equilibria","url":"https://www.equilibria.cloud/","telephone":"+59171531354","address":{"@type":"PostalAddress","streetAddress":"Av. Arce 2519, Las Torres Mall, Torre B, piso 4, oficina 405","addressLocality":"La Paz","addressCountry":"BO"},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"19:00"},"sameAs":["https://www.instagram.com/equilibria.beauty.b0/","https://www.facebook.com/profile.php?id=61596073720732","https://www.tiktok.com/@equilibria.beauty"]},{"@type":"WebSite","@id":"https://wellness.equilibria.cloud/#website","url":"https://wellness.equilibria.cloud/","name":"Equilibria Wellness","inLanguage":"es-BO","publisher":{"@id":"https://www.equilibria.cloud/#business"}}]};
+const structuredData = {...schema, "@graph": [...schema["@graph"], ...experiences.map(item => ({"@type":"Service",name:item.name,serviceType:item.subtitle,description:item.description,provider:{"@id":"https://www.equilibria.cloud/#business"},areaServed:{"@type":"City",name:"La Paz"},url:"https://wellness.equilibria.cloud/#"+item.id}))]};
+
 export default function HomePage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
       <WellnessHeader />
       <main>
         <section className="hero" id="inicio" aria-labelledby="hero-title">
