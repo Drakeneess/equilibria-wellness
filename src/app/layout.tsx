@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./seo-accessibility.css";
 import "./institution.css";
 import "./christmas.css";
 import "./new-year.css";
